@@ -9,6 +9,7 @@
 \usepackage{pdflscape}
 \usepackage{multicol}
 \usepackage{titlesec}
+\usepackage{etoolbox}
 \usepackage{minted}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -18,36 +19,37 @@
 
 \setlength{\columnsep}{0.4cm}
 \setlength{\columnseprule}{0.1pt}
-\setlength{\parskip}{-4.5mm plus 0.5mm minus 0.5mm}
+\setlength{\parskip}{0pt}
 
 \setlength{\fboxsep}{1pt}%
 \setlength{\fboxrule}{0.01pt}%
 
-\titleformat{\section}{\normalfont\fontsize{10}{15}\bfseries}{\thesection}{1em}{}
-\titleformat{\subsection}{\normalfont\fontsize{10}{13}\bfseries}{\thesubsection}{0.5em}{}
-\titleformat{\subsubsection}{\normalfont\fontsize{8}{10}\bfseries}{\thesubsubsection}{0.5em}{}
-%\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}[\vspace*{-3.75ex}]
-%\titlespacing*{\subsection}
-%{0pt}{-1.75ex plus 1ex minus 1ex}{-2ex plus 1ex minus 1ex}
+\titleformat{\section}{\normalfont\fontsize{10}{12}\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{9.5}{11.5}\bfseries}{\thesubsection}{0.45em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{8.5}{10}\bfseries}{\thesubsubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.3ex minus 0.15ex}{0.45ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.2ex minus 0.1ex}{0.25ex plus 0.05ex}
+\titlespacing*{\subsubsection}{0pt}{0.75ex plus 0.15ex minus 0.1ex}{0.15ex}
 
-%\renewcommand{\ttdefault}{pcr}
-\renewcommand\cftsecfont{\fontsize{10}{11}\bfseries}
-\renewcommand\cftsecpagefont{\fontsize{10}{11}\mdseries}
-\renewcommand\cftsubsecfont{\fontsize{9}{10}\bfseries}
-\renewcommand\cftsubsecpagefont{\fontsize{9}{10}\bfseries}
+\renewcommand\cftsecfont{\fontsize{9.5}{10.5}\bfseries}
+\renewcommand\cftsecpagefont{\fontsize{9.5}{10.5}\mdseries}
+\renewcommand\cftsubsecfont{\fontsize{8.5}{9.5}\bfseries}
+\renewcommand\cftsubsecpagefont{\fontsize{8.5}{9.5}\bfseries}
 \renewcommand\cftsubsubsecfont{\fontsize{7}{8}\mdseries}
 \renewcommand\cftsubsubsecpagefont{\fontsize{7}{8}\mdseries}
-\renewcommand\cftsecafterpnum{\vspace{-0.5ex}}
-\renewcommand\cftsubsecafterpnum{\vspace{-0.5ex}}
-\renewcommand\cftsubsubsecafterpnum{\vspace{-0.5ex}}
+\renewcommand\cftsecafterpnum{\vspace{-0.4ex}}
+\renewcommand\cftsubsecafterpnum{\vspace{-0.4ex}}
+\renewcommand\cftsubsubsecafterpnum{\vspace{-0.4ex}}
 
 \renewcommand{\theFancyVerbLine}{
   \sffamily\textcolor[rgb]{1.5,0.5,0.5}{\scriptsize\arabic{FancyVerbLine}}}
-  
+
 \lstset{escapechar=\$}
 
 \setminted{breaklines, breaksymbolleft=\space,
-breakafter={,+-*;>=}, breakbefore={</}, tabsize=2, obeytabs, mathescape, frame=topline, framesep=3pt, fontsize=\fontsize{9}{9}}
+breakafter={,+-*;>=}, breakbefore={</}, tabsize=2, obeytabs, mathescape, frame=topline, framesep=2.5pt, fontsize=\fontsize{9}{9}}
+
+\AtBeginEnvironment{MintedVerbatim}{\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}}
 
 \pagestyle{fancy}
 \fancyhead[L]{KUET\_Phantoms Team Notebook - \today}
@@ -65,31 +67,20 @@ breakafter={,+-*;>=}, breakbefore={</}, tabsize=2, obeytabs, mathescape, frame=t
 \author{Sakiful Siam, Nihan Mahmud,\\Mohammad Adib Chowdhury}
 \date{}
 
-
-% \input{math/macros.tex}
-\def\Hrule{\vskip 3pt\hrule\vskip 3pt}
-\def\sfrac#1 #2 {\hbox{$#1 \over #2$}}
-\def\abs{\mathop{\rm abs}\nolimits}
-
-% end of math/macros.tex
-
-
-
 \begin{document}
 \begin{landscape}
 \begin{multicols*}{3}
 
 \maketitle
-\vspace{-7ex}
+\vspace{-6ex}
 \tableofcontents
 \pagestyle{fancy}
- 
+
 \raggedbottom
 \input contents.tex
 
-% One compact, non-overlapping spacing rule for the complete math reference.
 \begingroup
-\setlength{\parskip}{0.2ex}
+\setlength{\parskip}{0pt}
 \setlength{\parindent}{0pt}
 \input{math/basic_formulas}
 \input{math/bhai}

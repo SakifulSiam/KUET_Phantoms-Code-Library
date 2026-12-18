@@ -1,43 +1,30 @@
 \section{Basic Math and Formula Sheet}
 \subsection{Integer Arithmetic}
 \begin{itemize}
-  \setlength{\itemsep}{0.2ex}
-  \setlength{\topsep}{0.3ex}
-  \setlength{\parsep}{0pt}
-  \setlength{\partopsep}{0pt}
-  \item Euclidean algorithm: $\gcd(a,b)=\gcd(b,a\bmod b)$; $\operatorname{lcm}(a,b)=|ab|/\gcd(a,b)$ (divide first to reduce overflow).
+  \setlength{\itemsep}{0.12ex}\setlength{\topsep}{0.15ex}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}
+  \item Euclidean algorithm: $\gcd(a,b)=\gcd(b,a\bmod b)$; $\operatorname{lcm}(a,b)=|ab|/\gcd(a,b)$ (divide first to avoid overflow).
   \item Divisibility: if $d\mid a$ and $d\mid b$, then $d\mid (xa+yb)$ for integers $x,y$.
-  \item For $n>0$, the number of divisors is $\prod (e_i+1)$ and their sum is $\prod (1+p_i+\cdots+p_i^{e_i})$ when $n=\prod p_i^{e_i}$.
+  \item For $n=\prod p_i^{e_i}>0$, divisor count is $\prod (e_i+1)$ and divisor sum is $\prod (1+p_i+\cdots+p_i^{e_i})$.
 \end{itemize}
 \subsection{Sums and Counting}
 \begin{itemize}
-  \setlength{\itemsep}{0.2ex}
-  \setlength{\topsep}{0.3ex}
-  \setlength{\parsep}{0pt}
-  \setlength{\partopsep}{0pt}
-  \item $1+2+\cdots+n=n(n+1)/2$; $\sum_{i=1}^n i^2=n(n+1)(2n+1)/6$; $\sum_{i=1}^n i^3=[n(n+1)/2]^2$.
-  \item Arithmetic progression: $S_n=n(a_1+a_n)/2$. Geometric progression: $1+r+\cdots+r^n=(r^{n+1}-1)/(r-1)$ for $r\ne1$.
+  \setlength{\itemsep}{0.12ex}\setlength{\topsep}{0.15ex}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}
+  \item $\sum_{i=1}^n i=n(n+1)/2$; $\sum_{i=1}^n i^2=n(n+1)(2n+1)/6$; $\sum_{i=1}^n i^3=[n(n+1)/2]^2$.
+  \item AP: $S_n=n(a_1+a_n)/2$. GP: $1+r+\cdots+r^n=(r^{n+1}-1)/(r-1)$ for $r\ne1$.
   \item $\binom nk=\binom n{n-k}$ and $\binom nk=\binom{n-1}k+\binom{n-1}{k-1}$.
-  \item Pigeonhole principle: placing more than $k$ objects into $k$ boxes forces some box to contain at least two objects.
+  \item Pigeonhole: placing $>k$ objects into $k$ boxes forces some box to hold $\ge 2$ objects.
 \end{itemize}
 \subsection{Modular Arithmetic}
 \begin{itemize}
-  \setlength{\itemsep}{0.2ex}
-  \setlength{\topsep}{0.3ex}
-  \setlength{\parsep}{0pt}
-  \setlength{\partopsep}{0pt}
-  \item Normalize possibly negative $x$ by $(x\%m+m)\%m$ for $m>0$.
-  \item $(a+b)\bmod m$, $(a-b)\bmod m$, and $(ab)\bmod m$ can be computed from residues; use a wide integer type for products.
-  \item Division modulo $m$ means multiplication by an inverse. $a^{-1}$ exists exactly when $\gcd(a,m)=1$.
-  \item For prime $p$ and $p\nmid a$, Fermat gives $a^{p-1}\equiv1\pmod p$ and $a^{-1}\equiv a^{p-2}\pmod p$.
+  \setlength{\itemsep}{0.12ex}\setlength{\topsep}{0.15ex}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}
+  \item Normalize negative $x$ by $(x\%m+m)\%m$ for $m>0$.
+  \item $(a\pm b)\bmod m$ and $(ab)\bmod m$ can be reduced at each step; use \texttt{\_\_int128} or \texttt{long long} for products.
+  \item $a^{-1}\bmod m$ exists iff $\gcd(a,m)=1$. For prime $p\nmid a$, $a^{p-1}\equiv1\pmod p$ and $a^{-1}\equiv a^{p-2}\pmod p$.
 \end{itemize}
 \subsection{Bit and Geometry Reminders}
 \begin{itemize}
-  \setlength{\itemsep}{0.2ex}
-  \setlength{\topsep}{0.3ex}
-  \setlength{\parsep}{0pt}
-  \setlength{\partopsep}{0pt}
-  \item $x\&(-x)$ isolates the lowest set bit; $x\&(x-1)$ removes it; a positive power of two satisfies $(x\&(x-1))=0$.
-  \item Squared Euclidean distance is $(x_1-x_2)^2+(y_1-y_2)^2$; compare it instead of taking square roots.
-  \item For integer points, the cross product gives orientation; polygon area is half the absolute shoelace sum. See Basic Geometry.cpp.
+  \setlength{\itemsep}{0.12ex}\setlength{\topsep}{0.15ex}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}
+  \item $x\&(-x)$ isolates lowest set bit; $x\&(x-1)$ clears it; positive power of 2 iff $(x\&(x-1))=0$.
+  \item Squared distance $(x_1-x_2)^2+(y_1-y_2)^2$ avoids \texttt{sqrt} precision issues.
+  \item Cross product gives orientation; polygon area is half the absolute shoelace sum (see Basic Geometry.cpp).
 \end{itemize}

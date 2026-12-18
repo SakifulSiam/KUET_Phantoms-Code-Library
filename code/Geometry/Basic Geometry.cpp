@@ -1,5 +1,4 @@
-// WHEN: orientation, segment intersection, and polygon area. TIME: O(1) per primitive, O(n) area.
-// Shared 2D Point structure with long long coordinates.
+// Shared 2D Point (long long): orientation, segment intersection, and shoelace area.
 struct Point {
     long long x, y;
     bool operator<(const Point& o) const { return tie(x, y) < tie(o.x, o.y); }
@@ -28,5 +27,5 @@ bool segmentsIntersect(Point a, Point b, Point c, Point d) {
 long long doubledPolygonArea(const vector<Point>& p) {
     long long area = 0; int n = p.size();
     for (int i = 0; i < n; ++i) area += cross(p[i], p[(i + 1) % n]);
-    return llabs(area); // shoelace formula; actual area is area / 2.0
+    return llabs(area); // actual area is area / 2.0
 }

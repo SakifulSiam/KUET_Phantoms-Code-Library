@@ -1,5 +1,4 @@
-// Monotonic chain convex hull, O(n log n). CCW order without collinear points.
-// Uses shared Point struct and cross(a, b, c) from Basic Geometry.
+// Monotonic chain convex hull, O(n log n); uses Point and cross(a,b,c) from Basic Geometry.
 vector<Point> convexHull(vector<Point> p) {
     sort(p.begin(), p.end());
     p.erase(unique(p.begin(), p.end()), p.end());
@@ -16,5 +15,5 @@ vector<Point> convexHull(vector<Point> p) {
         h.push_back(pt);
     }
     h.pop_back();
-    return h; // Returns counterclockwise hull vertices
+    return h; // CCW order without collinear points
 }
