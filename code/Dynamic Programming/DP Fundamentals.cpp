@@ -3,7 +3,7 @@
 long long knapsack01(const vector<int>& w, const vector<long long>& val, int cap) {
     vector<long long> dp(cap + 1);
     for (int i = 0; i < (int)w.size(); ++i)
-        for (int c = cap; c >= w[i]; --c) dp[c] = max(dp[c], dp[c-w[i]] + val[i]);
+        for (int c = cap; c >= w[i]; --c) dp[c] = max(dp[c], dp[c - w[i]] + val[i]);
     return dp[cap];
 }
 // Real-valued DP: use double states and explicit epsilon only for comparisons if needed.

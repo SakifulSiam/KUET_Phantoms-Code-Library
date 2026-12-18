@@ -1,28 +1,33 @@
-// Handy STL patterns. Include <bits/stdc++.h> and use namespace std.
-vector<int> a{1,2,3,4}, b{2,4,6}, v{1,3,5};
-set<int> s{1,4,7};
-// nth_element: puts the element that would be at k in sorted order at position k.
-// Average O(n); elements on either side are not fully sorted.
-// nth_element(a.begin(), a.begin()+k, a.end()); // k-th smallest, 0-indexed
+// Handy STL patterns & common gotchas.
+// 1. String & Line Input Gotchas:
+string line; getline(cin >> ws, line); // >> ws eats leftover '\n' after cin >> n!
+stringstream ss(line); string word;
+while (ss >> word) { /* split by whitespace */ }
+long long val = stoll("123456789012"); string str = to_string(val);
 
-// Iterator helpers: distance(first,last), advance(it,k), next(it), prev(it).
-// For vector iterators these are O(1); for set/map iterators they are O(n).
-auto it = lower_bound(v.begin(), v.end(), x); // sorted vector: first value >= x
-auto jt = next(s.begin());                   // ordered containers: move by one
+// 2. Sorted Vectors, Multiset, Min-Heap, Permutations & Custom Comparators:
+vector<int> v{1, 3, 5}, a{1, 2, 3, 4}, b{2, 4, 6};
+int cntInRange = upper_bound(v.begin(), v.end(), 5) - lower_bound(v.begin(), v.end(), 1); // count in [1, 5]
+multiset<int> ms{1, 1, 2};
+auto itMs = ms.find(1); if (itMs != ms.end()) ms.erase(itMs); // erases ONE copy; ms.erase(1) erases ALL!
+priority_queue<long long, vector<long long>, greater<long long>> minPQ; // min-heap
+sort(v.begin(), v.end()); // MUST sort first before next_permutation loop!
+do { /* use v */ } while (next_permutation(v.begin(), v.end()));
+// Custom comparator MUST return false on equal elements (<, NEVER <=, or UB/crash!):
+sort(v.begin(), v.end(), [](int x, int y) { return x > y; });
 
-// Set algorithms require sorted ranges and write into an output iterator.
+// 3. nth_element: puts k-th smallest (0-indexed) at a[k] in average O(n).
+// nth_element(a.begin(), a.begin() + k, a.end());
+
+// 4. Iterator helpers: distance(first, last), advance(it, k), next(it), prev(it).
+// O(1) for vector; O(n) for set/map.
+
+// 5. Set algorithms (require sorted ranges): set_intersection, set_union, set_difference.
 vector<int> out;
-set_intersection(a.begin(),a.end(),b.begin(),b.end(),back_inserter(out));
-// Also: set_union, set_difference, set_symmetric_difference.
+set_intersection(a.begin(), a.end(), b.begin(), b.end(), back_inserter(out));
 
-// bitset: fixed compile-time number of bits, useful for compact state sets.
+// 6. bitset, tuple, transform & partition:
 bitset<1000> mask; mask.set(3); mask.flip(5); bool has = mask.test(3);
-
-// tuple: group values of different types. Structured binding since C++17.
-tuple<int,string,long long> item={1,"name",42};
-auto [id,name,value]=item;
-
-// transform: apply a function elementwise. partition: split by a predicate.
-vector<int> squares(a.size());
-transform(a.begin(),a.end(),squares.begin(),[](int x){return x*x;});
-auto middle=partition(a.begin(),a.end(),[](int x){return x%2==0;});
+auto [id, name, weight] = tuple<int, string, long long>{1, "x", 42};
+vector<int> sq(a.size()); transform(a.begin(), a.end(), sq.begin(), [](int x) { return x * x; });
+auto mid = partition(a.begin(), a.end(), [](int x) { return x % 2 == 0; });

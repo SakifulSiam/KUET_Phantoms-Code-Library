@@ -1,5 +1,5 @@
-// Contest Template: compile flags, fast IO, debug macro, pb_ds ordered_set, custom hash, __int128, stress-test
-// Compile: g++ -O2 -std=c++17 -Wall -Wextra -Wshadow -fsanitize=address,undefined -DLOCAL sol.cpp -o sol
+// Contest Template: compile flags, fast IO, rng, debug macro, pb_ds ordered_set, custom hash, __int128
+// Compile: g++ -O2 -std=c++17 -Wall -Wextra -Wshadow -fsanitize=address,undefined -DLOCAL sol.cpp
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
@@ -12,19 +12,22 @@ using pii = pair<int, int>;
 // 1. Policy Based Data Structure: Ordered Set
 template <typename T>
 using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
-// .find_by_order(k): iterator to k-th smallest (0-indexed); .order_of_key(x): count strictly < x
+// .find_by_order(k): k-th smallest (0-indexed); .order_of_key(x): count strictly < x
 
-// 2. Custom anti-hack hash for unordered_map / unordered_set
+// 2. Fast RNG & Custom Anti-Hack Hash
+mt19937_64 rng((uint64_t)chrono::steady_clock::now()
+               .time_since_epoch().count());
+ll randRange(ll l, ll r) { return uniform_int_distribution<ll>(l, r)(rng); }
+
 struct custom_hash {
     static uint64_t splitmix64(uint64_t x) {
-        x += 0x9e3779b97f4a7c15ULL;
-        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
-        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
-        return x ^ (x >> 31);
+        x += 0x9e3779b97f4a7c15ULL; x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL; return x ^ (x >> 31);
     }
     size_t operator()(uint64_t x) const {
-        static const uint64_t FIXED_RANDOM = chrono::steady_clock::now().time_since_epoch().count();
-        return splitmix64(x + FIXED_RANDOM);
+        static const uint64_t R = chrono::steady_clock::now()
+            .time_since_epoch().count();
+        return splitmix64(x + R);
     }
 };
 template <typename K, typename V> using safe_map = unordered_map<K, V, custom_hash>;
@@ -42,7 +45,7 @@ __int128 read128() {
     return x * f;
 }
 
-// 4. Debug macro
+// 4. Debug & Interactive Note (for interactive, use cout << endl or cout.flush(), NOT '\n')
 #ifdef LOCAL
 #define dbg(...) cerr << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__)
 void debug_out() { cerr << endl; }
@@ -52,8 +55,7 @@ void debug_out(Head H, Tail... T) { cerr << " " << H; debug_out(T...); }
 #define dbg(...)
 #endif
 
-// 5. Stress test bash script:
-// for((i=1;;i++)); do ./gen $i > in; ./sol < in > out1; ./brute < in > out2; diff -w out1 out2 || break; echo "Test $i OK"; done
+// 5. Stress test: while ./gen > in && ./sol < in > o1 && ./brute < in > o2 && diff -w o1 o2; do :; done
 
 int main() {
     ios::sync_with_stdio(false);

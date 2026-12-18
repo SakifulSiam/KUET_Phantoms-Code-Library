@@ -1,7 +1,4 @@
-// 1. Iterative Segment Tree (point update, range query on [l, r) in O(log n))
-#include <bits/stdc++.h>
-using namespace std;
-
+// 1. Iterative Segment Tree: 0-indexed point update, range sum on [l, r) in O(log n).
 template<typename T>
 struct IterativeSegTree {
     int n; vector<T> tree;
@@ -19,7 +16,7 @@ struct IterativeSegTree {
     }
 };
 
-// 2. Fenwick Tree with Range Update and Range Query (1-indexed)
+// 2. Fenwick Tree with Range Update and Range Query (1-indexed).
 struct RangeFenwick {
     int n; vector<long long> b1, b2;
     RangeFenwick(int n) : n(n), b1(n + 1, 0), b2(n + 1, 0) {}
@@ -38,18 +35,15 @@ struct RangeFenwick {
     long long rangeQuery(int l, int r) { return prefixSum(r) - prefixSum(l - 1); }
 };
 
-// 3. BIT Descent: find smallest index with prefix sum >= k in O(log n) (1-indexed frequencies >= 0)
+// 3. BIT Descent: 1-indexed; smallest index with prefix sum >= k in O(log n) (freqs >= 0).
 struct BITDescent {
     int n; vector<int> tree;
     BITDescent(int n) : n(n), tree(n + 1, 0) {}
     void add(int idx, int val) { for (; idx <= n; idx += idx & -idx) tree[idx] += val; }
-    int findKth(int k) { // returns 1-based index
+    int findKth(int k) {
         int idx = 0;
         for (int p = 1 << __lg(n); p > 0; p >>= 1) {
-            if (idx + p <= n && tree[idx + p] < k) {
-                idx += p;
-                k -= tree[idx];
-            }
+            if (idx + p <= n && tree[idx + p] < k) { idx += p; k -= tree[idx]; }
         }
         return idx + 1;
     }

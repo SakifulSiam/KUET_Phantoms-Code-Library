@@ -1,0 +1,8 @@
+1. First write a brute-force solution / check small Grundy values.
+2. Nim = XOR of all pile sizes (first player wins iff XOR != 0).
+3. Misere Nim = Nim, except if ALL piles have size <= 1: first wins iff count of 1s is even.
+4. Bogus Nim = Nim (adding stones back can be countered by removing them again).
+5. Staircase Nim = Nim on odd-indexed piles only (0-indexed ground; even piles can be dropped).
+6. Sprague-Grundy: every impartial normal-play game is equivalent to a Nim pile of size G(state).
+   - Tree/DAG leaf value = 0; node value = mex of child Grundy values.
+   - If one move splits into independent subgames, state value = XOR of subgame Grundy values.

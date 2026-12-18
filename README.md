@@ -23,16 +23,15 @@ This notebook includes implementations and reference materials for:
 
 | Category | Topics |
 |----------|--------|
-| **Data Structures** | Fenwick Tree, 2D Fenwick Tree, Fast BIT & Iterative SegTree, Lazy Segment Tree, Dynamic Segment Tree, Persistent Segment Tree, Segment Tree, Treap (Implicit), Monotonic Stack & Queue, DSU, DSU with Rollback, Wavelet Tree, Li Chao Tree, MO's Algorithm, MO with Updates, Sqrt Decomposition, Sqrt Tricks, Static Range Queries, Coordinate Compression, Binary Trie (max XOR) |
-| **Dynamic Programming** | DP Fundamentals, Bitmask DP, Digit DP, Divide & Conquer DP, CHT DP, SOS DP, Expected Value DP, Knapsack & Common DP Patterns (Tree Knapsack, Bounded Knapsack, Bitset Subset-Sum, Edit Distance), LIS & LCS, Knuth Optimization, Matrix Exponentiation, DP with Fenwick Tree |
-| **Flow** | Dinic's Max Flow, Min-Cost Max-Flow, Hopcroft-Karp, Kuhn, Hungarian Algorithm, Flow Applications & Reductions (Min Cut, Project Selection, König, Dilworth) |
-| **Game Theory** | Nim Theory & Notes, Sprague-Grundy Theorem (Mex, Subtraction Game, DAG Games) |
-| **Geometry** | Basic Geometry (Shared Point struct), Convex Hull, Rotating Calipers, Closest Pair of Points, Point in Polygon, Line/Circle Intersection, Half-Plane Intersection |
-| **Graph** | Graph Basics (BFS/DFS, Dijkstra, 0-1 BFS, Topological Sort, Kruskal, Multi-source BFS), Bellman-Ford, Floyd-Warshall, Articulation Points & Bridges, Biconnected Components, SCC, 2-SAT, Eulerian Path & Circuit, Centroid Decomposition (with worked example), Heavy Light Decomposition, DSU on Tree (with worked example), Mo on Tree (with worked example), Tree DP, Tree Queries |
-| **Math** | Sieve (SPF, Linear Sieve, Segmented Sieve), NTT (Polynomial Multiply mod 998244353), Gaussian Elimination (Double & Mod p), Floor Sum & BSGS, Primitive Root, Miller-Rabin & Pollard-Rho, Modular Inverse, CRT, Linear Diophantine Equation, Euler Phi & Mobius, Euler Theorem & Power Towers, Lucas Theorem, Sum of Divisors, Exact GCD Counting, Stirling Numbers, Combinatorics & Probability |
-| **Misc** | Template (Fast IO, Debug Macro, Compile Flags, pb_ds Ordered Set, Custom Hash, __int128 IO, Stress-test script), Contest Checklist & Complexity Table, STL Reference, Bit Hacks, XOR Hashing |
-| **Searching** | Basic Binary Search, Basic Array Patterns, Range & Search Techniques |
-| **String** | KMP, Z-Algorithm, Manacher, Aho-Corasick, Suffix Array, Suffix Automaton, Palindromic Tree (Eertree), Lyndon Factorization & Min Rotation, Mersenne 61-bit Hash, Rolling Hash (Randomized Base), Trie |
+| **Data Structures** | DSU, Fenwick Tree, 2D Fenwick Tree, Fast BIT & Iterative SegTree, Segment Tree, Lazy Segment Tree, Static Range Queries (Sparse Table, Merge Sort Tree), Coordinate Compression, Monotonic Stack & Queue, Sqrt Decomposition, Sqrt Tricks, MO's Algorithm, Binary Trie (max XOR) |
+| **Dynamic Programming** | DP Fundamentals, Knapsack & Common DP Patterns (Tree Knapsack, Bounded Knapsack, Bitset Subset-Sum, Edit Distance), LIS & LCS, Bitmask DP, Digit DP, Matrix Exponentiation, DP with Fenwick Tree, Expected Value DP |
+| **Game Theory** | Nim & Game Theory Notes, Sprague-Grundy Theorem (Mex, Subtraction Game, DAG Games) |
+| **Geometry** | Basic Geometry (Shared Point struct), Convex Hull |
+| **Graph** | Graph Basics (BFS/DFS, Dijkstra, 0-1 BFS, Topological Sort, Kruskal, Multi-source BFS, Path Reconstruction), Grid Traversal / Bipartite Check / Cycle Detection, Bellman-Ford, Floyd-Warshall, Articulation Points & Bridges, SCC + Condensed DAG, Tree Queries (LCA, Euler Tour, Tree Diameter), Tree DP (Rerooting), Eulerian Path & Circuit |
+| **Math** | Basic Math & Mod Ops (`floorDiv`, `ceilDiv`, `safeLcm`, `__int128` `binpow`), Sieve (Linear SPF & Segmented Sieve), Modular Inverse, CRT, Linear Diophantine Equation, Euler Phi & Mobius, Sum of Divisors, Exact GCD Counting, Combinatorics & Probability, Lucas Theorem |
+| **Misc** | Template (Fast IO, RNG, Debug Macro, Compile Flags, pb_ds Ordered Set, Custom Hash, __int128 IO, Stress-test), Contest Checklist & Complexity Table, STL Reference & Parsing Gotchas, Bit Hacks, XOR Hashing |
+| **Searching** | Basic Binary Search, Basic Array Patterns (Prefix Sum, Diff Array, Sliding Window, Two Pointers, Kadane's & Circular Max Subarray), Range & Search Techniques (2D Prefix Sum, 2D Difference Array, Ternary Search, Meet in the Middle, 4-Sum) |
+| **String** | KMP, Z-Algorithm, Trie, Rolling Hash (Randomized Base), Manacher |
 
 ---
 

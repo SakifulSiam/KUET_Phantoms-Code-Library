@@ -1,12 +1,21 @@
+// 1-indexed DSU with path compression, union by rank, size, and component count.
 struct DSU {
-    vector<int> parent, size;
-    DSU(int n) : parent(n), size(n, 1) { iota(parent.begin(), parent.end(), 0); }
-    int find(int v) { return parent[v] == v ? v : parent[v] = find(parent[v]); }
-    bool unite(int a, int b) {
-        a = find(a); b = find(b);
-        if (a == b) return false;
-        if (size[a] < size[b]) swap(a, b);
-        parent[b] = a; size[a] += size[b];
-        return true;
+    vector<int> par, rnk, sz;
+    int c;
+    DSU(int n) : par(n + 1), rnk(n + 1, 0), sz(n + 1, 1), c(n) {
+        for (int i = 1; i <= n; ++i) par[i] = i;
+    }
+    int find(int i) { return par[i] == i ? i : par[i] = find(par[i]); }
+    bool same(int i, int j) { return find(i) == find(j); }
+    int get_size(int i) { return sz[find(i)]; }
+    int count() { return c; } // connected components
+    int merge(int i, int j) {
+        if ((i = find(i)) == (j = find(j))) return -1;
+        --c;
+        if (rnk[i] > rnk[j]) swap(i, j);
+        par[i] = j;
+        sz[j] += sz[i];
+        if (rnk[i] == rnk[j]) rnk[j]++;
+        return j;
     }
 };
