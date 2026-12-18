@@ -165,5 +165,5 @@ The final `notebook.pdf` includes:
 
 ---
 
-*Last Updated: October 2026*  
+*Last Updated: December 2026*  
 *Compiled for: ICPC and other competitive programming contests*
